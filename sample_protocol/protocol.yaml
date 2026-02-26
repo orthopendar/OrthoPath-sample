@@ -1,0 +1,103 @@
+# ──────────────────────────────────────────────────────────
+# System : OrthoPath
+# Author : Dr. Ehsan Pendar
+# Date   : 2026-02-24
+# Note   : Assistive-only clinical decision support; not for autonomous diagnosis or orders.
+# ──────────────────────────────────────────────────────────
+
+module_id: "ortho_ottawa_ankle_knee_imaging"
+module_name: "Ottawa Ankle & Knee Imaging Rules"
+version: "1.1.0"
+intended_users: ["orthopaedic residents", "ED clinicians", "orthopaedic specialists", "department triage"]
+setting: "ED / urgent care / acute injury clinic"
+population: "Acute blunt trauma to ankle/midfoot or knee; ambulatory patients; age >= 5"
+jurisdiction: "global"
+
+decision_types: ["diagnostic_support", "triage", "documentation"]
+
+inputs:
+  - key: "injury_location"
+    type: "enum"
+    required: true
+    allowed_values: ["ANKLE", "MIDFOOT", "KNEE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "age_under_5"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "red_flags_present"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "acute_ankle_window"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "acute_knee_window"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "unreliable_exam"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "mechanism_penetrating"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "ability_to_bear_weight"
+    type: "enum"
+    required: true
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "trigger_insufficient_data"
+  - key: "tenderness_lateral_malleolus"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "tenderness_medial_malleolus"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "tenderness_base_5th_metatarsal"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "tenderness_navicular"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "tenderness_patella_isolated"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "tenderness_fibular_head"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "ability_to_flex_knee_90"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+  - key: "age_55_or_older"
+    type: "enum"
+    required: false
+    allowed_values: ["TRUE", "FALSE", "UNKNOWN"]
+    missing_handling: "handled_by_P6_insufficient_data_rules"
+
+derived_features: []
+
+outputs:
+  action_types: ["suggest_imaging", "protocol_suggestion", "escalate", "insufficient_data", "documentation"]

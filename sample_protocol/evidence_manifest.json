@@ -1,0 +1,100 @@
+[
+  {
+    "id": "E-001",
+    "citation": "Stiell IG et al. Decision rules for the use of radiography in acute ankle injuries. JAMA. 1993;269(9):1127-32.",
+    "locator": "PMID:8433468",
+    "year": 1993,
+    "superseded": false
+  },
+  {
+    "id": "E-002",
+    "citation": "Stiell IG et al. Derivation of a decision rule for the use of radiography in acute knee injuries. Ann Emerg Med. 1995;26(4):405-13.",
+    "locator": "DOI:10.1016/s0196-0644(95)70106-0",
+    "year": 1995,
+    "superseded": false
+  },
+  {
+    "id": "E-003",
+    "citation": "Stiell IG et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA. 1996;275(8):611-615.",
+    "locator": "PMID:8594242",
+    "year": 1996,
+    "superseded": false
+  },
+  {
+    "id": "E-004",
+    "citation": "Bachmann LM et al. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ. 2003;326(7386):417-423.",
+    "locator": "DOI:10.1136/bmj.326.7386.417",
+    "year": 2003,
+    "superseded": false
+  },
+  {
+    "id": "E-005",
+    "citation": "Gomes YE et al. Diagnostic accuracy of the Ottawa ankle rule to exclude fractures in acute ankle injuries in adults. BMC Musculoskelet Disord. 2022;23(1):885. Context only (not used to justify any rule); retained for reading.",
+    "locator": "DOI:10.1186/s12891-022-05831-7",
+    "year": 2022,
+    "superseded": false
+  },
+  {
+    "id": "E-006",
+    "citation": "Dowling S et al. Accuracy of Ottawa Ankle Rules to exclude fractures of the ankle and midfoot in children: a meta-analysis. Acad Emerg Med. 2009;16(4):277-287.",
+    "locator": "DOI:10.1111/j.1553-2712.2008.00333.x",
+    "year": 2009,
+    "superseded": false
+  },
+  {
+    "id": "E-007",
+    "citation": "Kazemi SM et al. Diagnostic Accuracy of Ottawa Knee Rule for Diagnosis of Fracture in Patients with Knee Trauma. Arch Acad Emerg Med. 2023;11(1):e30.",
+    "locator": "DOI:10.22037/aaem.v11i1.1934",
+    "year": 2023,
+    "superseded": false
+  },
+  {
+    "id": "E-008",
+    "citation": "Bulloch B et al. Validation of the Ottawa Knee Rule in children: a multicenter study. Ann Emerg Med. 2003;42(1):48-55. Context only (not used to justify any rule); retained for reading.",
+    "locator": "DOI:10.1067/mem.2003.196",
+    "year": 2003,
+    "superseded": false
+  },
+  {
+    "id": "E-009",
+    "citation": "Expert Panel on Musculoskeletal Imaging. ACR Appropriateness Criteria® Acute Trauma to the Ankle. American College of Radiology. Revised 2020.",
+    "locator": "PMID:33153549",
+    "year": 2020,
+    "superseded": false
+  },
+  {
+    "id": "E-010",
+    "citation": "Expert Panel on Musculoskeletal Imaging. ACR Appropriateness Criteria® Acute Trauma to the Knee. American College of Radiology. Revised 2020.",
+    "locator": "PMID:32370956",
+    "year": 2020,
+    "superseded": false
+  },
+  {
+    "id": "E-011",
+    "citation": "British Orthopaedic Association. BOAST - Diagnosis and Management of Compartment Syndrome of the Extremities.",
+    "locator": "URL:boa.ac.uk",
+    "year": 2025,
+    "superseded": false
+  },
+  {
+    "id": "E-012",
+    "citation": "APTA. Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision. JOSPT. 2021;51(4):CPG1-CPG80.",
+    "locator": "DOI:10.2519/jospt.2021.0302",
+    "year": 2021,
+    "superseded": false
+  },
+  {
+    "id": "E-013",
+    "citation": "Vijayasankar D et al. Can the Ottawa knee rule be applied to children? A systematic review and meta-analysis. Emerg Med J. 2009;26(4):250-3.",
+    "locator": "DOI:10.1136/emj.2008.063131",
+    "year": 2009,
+    "superseded": false
+  },
+  {
+    "id": "E-014",
+    "citation": "Leddy JJ et al. Prospective evaluation of the Ottawa Ankle Rules in a university sports medicine center. Am J Sports Med. 1998;26(2):158-165. Superseded; not referenced by any rule; retained for reading.",
+    "locator": "PMID:9548106",
+    "year": 1998,
+    "superseded": true
+  }
+]

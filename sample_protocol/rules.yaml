@@ -1,0 +1,302 @@
+# ──────────────────────────────────────────────────────────
+# System : OrthoPath
+# Author : Dr. Ehsan Pendar
+# Date   : 2026-02-26
+# Note   : Assistive-only clinical decision support; not for autonomous diagnosis or orders.
+# Strategy A (v1.1.0): action_key, group, exclusivity_group, rank on all rules.
+# ──────────────────────────────────────────────────────────
+
+rules:
+  - id: "R-001"
+    priority: "P1"
+    when: "red_flags_present == 'TRUE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_red_flags"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Red flags present — escalate to senior review"
+      details: "Red flag findings detected. Escalate for senior clinical review before proceeding with Ottawa rule evaluation."
+      urgency: "stat"
+    evidence: ["E-009", "E-011"]
+    rationale_id: "rat-001"
+
+  - id: "R-002"
+    priority: "P2"
+    when: "age_under_5 == 'TRUE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_age_under_5"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Age under 5 — Ottawa rules not validated"
+      details: "Ottawa rules are not reliably validated for children under 5. Evaluate per pediatric-specific trauma protocols with a low threshold for imaging."
+      urgency: "urgent"
+    evidence: ["E-006", "E-009", "E-013"]
+    rationale_id: "rat-002"
+
+  - id: "R-003"
+    priority: "P2"
+    when: "unreliable_exam == 'TRUE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_unreliable_exam"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Unreliable exam — clinical judgment required"
+      details: "Ottawa rules rely on reliable patient reporting and exam. Proceed with imaging based on clinical judgment and mechanism of injury."
+      urgency: "urgent"
+    evidence: ["E-009", "E-010"]
+    rationale_id: "rat-003"
+
+  - id: "R-004"
+    priority: "P2"
+    when: "mechanism_penetrating == 'TRUE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_penetrating"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Penetrating trauma — bypass Ottawa rules"
+      details: "Penetrating trauma requires different imaging pathways. Escalate for senior review."
+      urgency: "urgent"
+    evidence: ["E-009"]
+    rationale_id: "rat-004"
+
+  - id: "R-005"
+    priority: "P2"
+    when: "(injury_location == 'ANKLE' or injury_location == 'MIDFOOT') and acute_ankle_window == 'FALSE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_outside_ankle_window"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Outside acute ankle/midfoot window"
+      details: "Injury timeline falls outside validated Ottawa ankle/midfoot criteria (10 days). Consider imaging per persistent symptom protocols."
+      urgency: "routine"
+    evidence: ["E-001"]
+    rationale_id: "rat-005"
+
+  - id: "R-006"
+    priority: "P2"
+    when: "injury_location == 'KNEE' and acute_knee_window == 'FALSE'"
+    then:
+      action_type: "escalate"
+      action_key: "ottawa_escalate_outside_knee_window"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 400
+      summary: "Outside acute knee window"
+      details: "Injury timeline falls outside validated Ottawa knee criteria (7 days). Consider imaging per persistent symptom protocols."
+      urgency: "routine"
+    evidence: ["E-002"]
+    rationale_id: "rat-006"
+
+  - id: "R-007"
+    priority: "P3"
+    when: "ability_to_bear_weight == 'UNKNOWN'"
+    then:
+      action_type: "insufficient_data"
+      action_key: "missing_weight_bearing"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 300
+      summary: "Insufficient data — weight-bearing status unknown"
+      details: "Complete weight-bearing assessment (4 steps, regardless of limping) before evaluation."
+      urgency: "none"
+    evidence: ["E-001", "E-009"]
+    rationale_id: "rat-007"
+
+  - id: "R-008"
+    priority: "P3"
+    when: "injury_location == 'ANKLE' and (tenderness_lateral_malleolus == 'UNKNOWN' or tenderness_medial_malleolus == 'UNKNOWN')"
+    then:
+      action_type: "insufficient_data"
+      action_key: "missing_ankle_tenderness"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 300
+      summary: "Insufficient data — ankle tenderness unknown"
+      details: "Assess and input malleolar tenderness (distal 6 cm) before applying Ottawa ankle rule."
+      urgency: "none"
+    evidence: ["E-001", "E-009"]
+    rationale_id: "rat-008"
+
+  - id: "R-009"
+    priority: "P3"
+    when: "injury_location == 'MIDFOOT' and (tenderness_base_5th_metatarsal == 'UNKNOWN' or tenderness_navicular == 'UNKNOWN')"
+    then:
+      action_type: "insufficient_data"
+      action_key: "missing_midfoot_tenderness"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 300
+      summary: "Insufficient data — midfoot tenderness unknown"
+      details: "Assess and input base of 5th metatarsal and navicular tenderness before applying Ottawa midfoot rule."
+      urgency: "none"
+    evidence: ["E-001", "E-009"]
+    rationale_id: "rat-009"
+
+  - id: "R-010"
+    priority: "P3"
+    when: "injury_location == 'KNEE' and (tenderness_patella_isolated == 'UNKNOWN' or tenderness_fibular_head == 'UNKNOWN' or ability_to_flex_knee_90 == 'UNKNOWN')"
+    then:
+      action_type: "insufficient_data"
+      action_key: "missing_knee_exam"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 300
+      summary: "Insufficient data — knee exam unknown"
+      details: "Complete Ottawa knee criteria (patellar tenderness, fibular head, knee flexion 90°, weight-bearing) before evaluation."
+      urgency: "none"
+    evidence: ["E-002", "E-010"]
+    rationale_id: "rat-010"
+
+  - id: "R-010b"
+    priority: "P3"
+    when: "injury_location == 'KNEE' and age_55_or_older == 'UNKNOWN'"
+    then:
+      action_type: "insufficient_data"
+      action_key: "missing_knee_age55"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 300
+      summary: "Insufficient data — age threshold unknown"
+      details: "Ottawa knee rule requires knowing whether age ≥55 is present. Confirm and input age_55_or_older."
+      urgency: "none"
+    evidence: ["E-002", "E-010"]
+    rationale_id: "rat-010b"
+
+  - id: "R-011"
+    priority: "P4"
+    when: "injury_location == 'ANKLE' and acute_ankle_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and (ability_to_bear_weight == 'TRUE' or ability_to_bear_weight == 'FALSE') and (tenderness_lateral_malleolus == 'TRUE' or tenderness_lateral_malleolus == 'FALSE') and (tenderness_medial_malleolus == 'TRUE' or tenderness_medial_malleolus == 'FALSE') and ((tenderness_lateral_malleolus == 'TRUE' or tenderness_medial_malleolus == 'TRUE') or ability_to_bear_weight == 'FALSE')"
+    then:
+      action_type: "suggest_imaging"
+      action_key: "ottawa_imaging_ankle"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 200
+      summary: "Consider ankle radiograph per Ottawa ankle rule"
+      details: "Ottawa ankle rule criteria met (malleolar tenderness and/or inability to bear weight 4 steps). Consider ankle radiographic series (AP, lateral, mortise)."
+      urgency: "routine"
+    evidence: ["E-001", "E-004", "E-009"]
+    rationale_id: "rat-011"
+
+  - id: "R-012"
+    priority: "P4"
+    when: "injury_location == 'MIDFOOT' and acute_ankle_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and (ability_to_bear_weight == 'TRUE' or ability_to_bear_weight == 'FALSE') and (tenderness_base_5th_metatarsal == 'TRUE' or tenderness_base_5th_metatarsal == 'FALSE') and (tenderness_navicular == 'TRUE' or tenderness_navicular == 'FALSE') and (tenderness_base_5th_metatarsal == 'TRUE' or tenderness_navicular == 'TRUE' or ability_to_bear_weight == 'FALSE')"
+    then:
+      action_type: "suggest_imaging"
+      action_key: "ottawa_imaging_midfoot"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 200
+      summary: "Consider foot radiograph per Ottawa midfoot rule"
+      details: "Ottawa midfoot rule criteria met (midfoot tenderness and/or inability to bear weight 4 steps). Consider foot radiographic series (AP, lateral, oblique)."
+      urgency: "routine"
+    evidence: ["E-001", "E-004", "E-009"]
+    rationale_id: "rat-012"
+
+  - id: "R-013a"
+    priority: "P4"
+    when: "injury_location == 'ANKLE' and acute_ankle_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and tenderness_lateral_malleolus == 'FALSE' and tenderness_medial_malleolus == 'FALSE' and ability_to_bear_weight == 'TRUE'"
+    then:
+      action_type: "protocol_suggestion"
+      action_key: "ottawa_no_imaging_ankle"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 100
+      summary: "Ottawa ankle criteria not met"
+      details: "Criteria for imaging not met per Ottawa ankle rule. Clinically significant fracture highly unlikely (<1.4% probability). Consider clinical reassessment if symptoms persist."
+      urgency: "none"
+    evidence: ["E-001", "E-004", "E-009", "E-012"]
+    rationale_id: "rat-013"
+
+  - id: "R-013b"
+    priority: "P4"
+    when: "injury_location == 'MIDFOOT' and acute_ankle_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and tenderness_base_5th_metatarsal == 'FALSE' and tenderness_navicular == 'FALSE' and ability_to_bear_weight == 'TRUE'"
+    then:
+      action_type: "protocol_suggestion"
+      action_key: "ottawa_no_imaging_midfoot"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 100
+      summary: "Ottawa midfoot criteria not met"
+      details: "Criteria for imaging not met per Ottawa midfoot rule. Clinically significant fracture highly unlikely. Consider clinical reassessment if symptoms persist."
+      urgency: "none"
+    evidence: ["E-001", "E-004", "E-009", "E-012"]
+    rationale_id: "rat-013"
+
+  - id: "R-014"
+    priority: "P4"
+    when: "injury_location == 'KNEE' and acute_knee_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and (age_55_or_older == 'TRUE' or tenderness_patella_isolated == 'TRUE' or tenderness_fibular_head == 'TRUE' or ability_to_flex_knee_90 == 'FALSE' or ability_to_bear_weight == 'FALSE')"
+    then:
+      action_type: "suggest_imaging"
+      action_key: "ottawa_imaging_knee"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 200
+      summary: "Consider knee radiograph per Ottawa knee rule"
+      details: "Ottawa knee rule criteria met. Consider knee radiographic series (AP, lateral)."
+      urgency: "routine"
+    evidence: ["E-002", "E-003", "E-007", "E-010"]
+    rationale_id: "rat-014"
+
+  - id: "R-015"
+    priority: "P4"
+    when: "injury_location == 'KNEE' and acute_knee_window == 'TRUE' and red_flags_present == 'FALSE' and age_under_5 == 'FALSE' and unreliable_exam == 'FALSE' and mechanism_penetrating == 'FALSE' and age_55_or_older == 'FALSE' and tenderness_patella_isolated == 'FALSE' and tenderness_fibular_head == 'FALSE' and ability_to_flex_knee_90 == 'TRUE' and ability_to_bear_weight == 'TRUE'"
+    then:
+      action_type: "protocol_suggestion"
+      action_key: "ottawa_no_imaging_knee"
+      group: "next_step"
+      exclusivity_group: "next_step"
+      rank: 100
+      summary: "Ottawa knee criteria not met"
+      details: "Criteria for knee imaging not met per Ottawa knee rule. Risk of clinically significant fracture very low. Consider soft tissue internal derangement pathway if indicated."
+      urgency: "none"
+    evidence: ["E-002", "E-003", "E-007", "E-010"]
+    rationale_id: "rat-015"
+
+  - id: "R-016"
+    priority: "P5"
+    when: "(injury_location == 'ANKLE' or injury_location == 'MIDFOOT') and acute_ankle_window == 'TRUE'"
+    then:
+      action_type: "documentation"
+      action_key: "why_acute_ankle_window_ok"
+      group: "why"
+      summary: "Acute ankle/midfoot window met"
+      details: "Injury within validated Ottawa ankle/midfoot window (≤10 days)."
+      urgency: "none"
+    evidence: ["E-001"]
+    rationale_id: "rat-005"
+
+  - id: "R-017"
+    priority: "P5"
+    when: "injury_location == 'KNEE' and acute_knee_window == 'TRUE'"
+    then:
+      action_type: "documentation"
+      action_key: "why_acute_knee_window_ok"
+      group: "why"
+      summary: "Acute knee window met"
+      details: "Injury within validated Ottawa knee window (≤7 days)."
+      urgency: "none"
+    evidence: ["E-002"]
+    rationale_id: "rat-006"
+
+  - id: "R-018"
+    priority: "P5"
+    when: "ability_to_bear_weight == 'FALSE'"
+    then:
+      action_type: "documentation"
+      action_key: "why_weight_bearing_failed"
+      group: "why"
+      summary: "Weight-bearing criterion"
+      details: "Inability to bear weight (4 steps) contributes to imaging indication per Ottawa rules."
+      urgency: "none"
+    evidence: ["E-001", "E-009"]
+    rationale_id: "rat-007"
